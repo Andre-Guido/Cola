@@ -36,6 +36,7 @@
             this.nudTiempo = new System.Windows.Forms.NumericUpDown();
             this.btnSacar = new System.Windows.Forms.Button();
             this.timer1 = new System.Windows.Forms.Timer(this.components);
+            this.timer2 = new System.Windows.Forms.Timer(this.components);
             ((System.ComponentModel.ISupportInitialize)(this.nudTiempo)).BeginInit();
             this.SuspendLayout();
             // 
@@ -81,11 +82,16 @@
             0,
             0,
             0});
+            this.nudTiempo.Minimum = new decimal(new int[] {
+            1,
+            0,
+            0,
+            0});
             this.nudTiempo.Name = "nudTiempo";
             this.nudTiempo.Size = new System.Drawing.Size(54, 20);
             this.nudTiempo.TabIndex = 4;
             this.nudTiempo.Value = new decimal(new int[] {
-            1,
+            5,
             0,
             0,
             0});
@@ -103,6 +109,10 @@
             // timer1
             // 
             this.timer1.Tick += new System.EventHandler(this.timer1_Tick);
+            // 
+            // timer2
+            // 
+            this.timer2.Tick += new System.EventHandler(this.timer2_Tick);
             // 
             // Form1
             // 
@@ -133,6 +143,7 @@
         private System.Windows.Forms.NumericUpDown nudTiempo;
         private System.Windows.Forms.Button btnSacar;
         private System.Windows.Forms.Timer timer1;
+        private System.Windows.Forms.Timer timer2;
     }
 }
 

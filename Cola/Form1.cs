@@ -1,18 +1,13 @@
 ﻿using System;
 using System.Collections.Generic;
-using System.ComponentModel;
-using System.Data;
-using System.Drawing;
-using System.Linq;
-using System.Text;
-using System.Threading.Tasks;
 using System.Windows.Forms;
 
 namespace Cola
 {
     public partial class Form1 : Form
     {
-        Queue <String> cola = new Queue<String>();
+        int tiempo;
+        Queue<String> cola = new Queue<String>();
         public Form1()
         {
             InitializeComponent();
@@ -45,10 +40,15 @@ namespace Cola
 
         private void btnSacar_Click(object sender, EventArgs e)
         {
-            timer1.Interval = int.Parse (nudTiempo.Value.ToString()) * 1000;
+            tiempo = int.Parse(nudTiempo.Value.ToString());
+            timer1.Interval = tiempo * 1000;
             timer1.Tick -= timer1_Tick;
             timer1.Tick += timer1_Tick;
             timer1.Start();
+            timer2.Interval = tiempo * 1000;
+            timer2.Tick -= timer2_Tick;
+            timer2.Tick += timer2_Tick;
+            timer2.Start();
         }
 
         private void timer1_Tick(object sender, EventArgs e)
@@ -61,7 +61,21 @@ namespace Cola
             else
             {
                 timer1.Stop();
+                timer2.Stop();
                 MessageBox.Show("Sin Clientes.");
+            }
+            nudTiempo.Value = tiempo;
+        }
+
+        private void timer2_Tick(object sender, EventArgs e)
+        {
+            try
+            {
+                nudTiempo.Value -= 1;
+            }
+            catch (Exception)
+            {
+                return;
             }
         }
     }
