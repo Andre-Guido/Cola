@@ -8,6 +8,7 @@ namespace Cola
     {
         int tiempo;
         Queue<String> cola = new Queue<String>();
+        Queue<DateTime> fechas = new Queue<DateTime>();
         public Form1()
         {
             InitializeComponent();
@@ -77,6 +78,22 @@ namespace Cola
             {
                 return;
             }
+        }
+
+        public String MostrarFechas()
+        {
+            string msn = "";
+            foreach (DateTime fecha in fechas)
+            {
+                msn += fecha.ToString("dd/MM/yyyy") + " | ";
+            }
+            return msn;
+        }
+
+        private void btnEncolar_Click(object sender, EventArgs e)
+        {
+            fechas.Enqueue(dtpFechaNac.Value);
+            lblCola2.Text = MostrarFechas();
         }
     }
 }
